@@ -36,3 +36,13 @@ tasks:
     desc: "ЛР3: негативные контроли"
     cmds:
       - PYTHONPATH=src .venv/bin/python -m energy.dl.negative
+
+  lab4:
+    desc: "ЛР4: валидатор входов, полный датасет vs чанки"
+    cmds:
+      - PYTHONPATH=src .venv/bin/python -m energy.validator.run --config configs/lab4_validator.json
+
+  lab4-negative:
+    desc: "ЛР4: негативные контроли"
+    cmds:
+      - PYTHONPATH=src .venv/bin/python -m energy.validator.negative

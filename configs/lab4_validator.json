@@ -1,0 +1,13 @@
+{
+  "data_path": "data/ENB2012_data.xlsx",
+  "model_path": "reports/lab2/ml_model.joblib",
+  "seed": 42,
+  "chunk_size": 128,
+  "method": "mahalanobis",
+  "shrinkage": 1e-06,
+  "false_reject_target": 0.01,
+  "min_recall": 0.9,
+  "max_false_reject": 0.05,
+  "val_size": 0.15,
+  "test_size": 0.15
+}
