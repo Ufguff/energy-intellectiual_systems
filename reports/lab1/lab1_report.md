@@ -1,18 +1,17 @@
-# Лабораторная работа 1. EDA: UCI Energy Efficiency (вариант 29, две цели)
-
 ## 1. Паспорт данных
 
-| Параметр | Значение |
-|---|---|
-| Источник | UCI Machine Learning Repository, Energy Efficiency (https://archive.ics.uci.edu/dataset/242/energy+efficiency, DOI 10.24432/C51307) |
-| Авторы | A. Tsanas, A. Xifara. *Energy and Buildings* 49 (2012), 560–567 |
-| Лицензия | CC BY 4.0 (по странице датасета на UCI) |
-| Файлы | `data/ENB2012_data.xlsx` (76 189 байт), `data/energy_efficiency.zip` (76 321 байт) |
-| SHA-256 `ENB2012_data.xlsx` | `0089fcffc1415e41e2ff63730cca5280efe54fc43d722dfde1b0aaa808e35dc4` |
-| SHA-256 `energy_efficiency.zip` | `499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351` |
-| Проверка | `sha256sum -c MANIFEST.sha256` и `verify(ROOT)`: оба файла совпали с манифестом (`all_match = True`) |
-| Объём | 768 строк × 10 столбцов, 60,1 КБ в памяти |
-| Задача | регрессия с двумя выходами: `Y1` (нагрузка на отопление) и `Y2` (нагрузка на охлаждение) |
+| Параметр                        | Значение                                                                                                                            |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Источник                        | UCI Machine Learning Repository, Energy Efficiency (https://archive.ics.uci.edu/dataset/242/energy+efficiency, DOI 10.24432/C51307) |
+| Авторы                          | A. Tsanas, A. Xifara. *Energy and Buildings* 49 (2012), 560–567                                                                     |
+| Лицензия                        | CC BY 4.0 (по странице датасета на UCI)                                                                                             |
+| Файлы                           | `data/ENB2012_data.xlsx` (76 189 байт), `data/energy_efficiency.zip` (76 321 байт)                                                  |
+| SHA-256 `ENB2012_data.xlsx`     | `0089fcffc1415e41e2ff63730cca5280efe54fc43d722dfde1b0aaa808e35dc4`                                                                  |
+| SHA-256 `energy_efficiency.zip` | `499441eee27929a4b00417f58fd8c63c9cc14b8a71520cd0dd27fcb626738351`                                                                  |
+| Проверка                        | `sha256sum -c MANIFEST.sha256` и `verify(ROOT)`: оба файла совпали с манифестом (`all_match = True`)                                |
+| Объём                           | 768 строк × 10 столбцов, 60,1 КБ в памяти                                                                                           |
+| Задача                          | регрессия с двумя выходами: `Y1` (нагрузка на отопление) и `Y2` (нагрузка на охлаждение)                                            |
+| Github                          | https://github.com/Ufguff/energy-intellectiual_systems                                                                              |
 
 ### Поля
 
