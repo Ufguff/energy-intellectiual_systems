@@ -21,6 +21,7 @@ false_reject_target
 [OK] ложные отказы на своих данных: 0/128 = 0.0000 (порог 0.05)
 [OK] загрузка validator_params.npz: отказов 0 из 128, совпадают с прогоном: True
 [OK] счётчик отказов прогона: прогон: 0, пересчёт: 0
+[OK] полнота отказа чужеродных: полнота 1.0000 при пороге 0.9
 
 Чужеродные входы (ожидаемый вердикт — фактический)
 
@@ -34,4 +35,4 @@ false_reject_target
 
 [OK] ни один чужеродный вход не принят молча
 
-ИТОГ: {'invalid_config': True, 'stats_match': True, 'decisions_match': True, 'false_reject_within_limit': True, 'foreign_rejected': True, 'params_reload': True, 'run_count_match': True}
+ИТОГ: {'invalid_config': True, 'stats_match': True, 'decisions_match': True, 'false_reject_within_limit': True, 'foreign_rejected': True, 'params_reload': True, 'run_count_match': True, 'recall_above_min': True}

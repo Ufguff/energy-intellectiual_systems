@@ -172,13 +172,22 @@ def main() -> int:
         )
 
     expected_ok = True
+    recall_ok = True
     results_path = REPORTS / "results.json"
     result_note = "results.json не найден"
+    recall_note = "results.json не найден"
     if results_path.exists():
         results = json.loads(results_path.read_text(encoding="utf-8"))
         expected = results["modes"]["full"]["false_reject_count"]
         expected_ok = expected == int(own_reject.sum())
         result_note = f"прогон: {expected}, пересчёт: {int(own_reject.sum())}"
+        foreign = next(
+            row
+            for row in results["modes"]["full"]["metrics"]
+            if row["scenario"] == "all_foreign"
+        )
+        recall_ok = foreign["recall"] >= cfg.min_recall
+        recall_note = f"полнота {foreign['recall']:.4f} при пороге {cfg.min_recall}"
 
     lines = ["ЛР4, негативные контроли", ""]
     invalid_ok, invalid_lines = check_invalid_config()
@@ -201,6 +210,7 @@ def main() -> int:
         ),
         f"[{'OK' if reload_ok else 'FAIL'}] загрузка validator_params.npz: {reload_note}",
         f"[{'OK' if expected_ok else 'FAIL'}] счётчик отказов прогона: {result_note}",
+        f"[{'OK' if recall_ok else 'FAIL'}] полнота отказа чужеродных: {recall_note}",
         "",
         "Чужеродные входы (ожидаемый вердикт — фактический)",
         "",
@@ -220,6 +230,7 @@ def main() -> int:
         "foreign_rejected": foreign_ok,
         "params_reload": reload_ok,
         "run_count_match": expected_ok,
+        "recall_above_min": recall_ok,
     }
     lines += [
         "",
