@@ -1,0 +1,2 @@
+checkpoint,device_a,device_b,max_abs_diff,atol,status,note
+dl_model.pt,cpu,cpu,0.0,1e-05,skipped,"CUDA недоступна, паритет устройств не измерен"

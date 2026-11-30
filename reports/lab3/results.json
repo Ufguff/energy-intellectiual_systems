@@ -1,0 +1,268 @@
+{
+  "config": {
+    "data_path": "data/ENB2012_data.xlsx",
+    "seed": 42,
+    "chunk_size": 128,
+    "batch_size": 32,
+    "epochs": 300,
+    "lr": 0.01,
+    "hidden": [
+      64,
+      32
+    ],
+    "dropout": 0.1,
+    "weight_decay": 0.0,
+    "patience": 30,
+    "min_delta": 0.0001,
+    "data_mode": "full",
+    "device": "auto",
+    "deterministic": true,
+    "n_bootstrap": 2000,
+    "val_size": 0.15,
+    "test_size": 0.15,
+    "parity_atol": 1e-05
+  },
+  "device": "cpu",
+  "cuda_available": false,
+  "torch_version": "2.15.0+cpu",
+  "param_count": 2722,
+  "checkpoint_sha256": "911476926f2eef4c14d302ca4564134e8f49531b5aa60377bf768734209ec763",
+  "checkpoint_reload_max_diff": 0.0,
+  "scaler_max_diff": 2.3283064087831207e-09,
+  "split": {
+    "n": 12,
+    "n_train": 8,
+    "n_val": 2,
+    "n_test": 2
+  },
+  "sizes": {
+    "train": 512,
+    "val": 128,
+    "test": 128
+  },
+  "run_ids": {
+    "full": "b52174faa5ae487eb64b903f218bbf93",
+    "stream": "ac67b68559d548e89e631ab2ca5f8630"
+  },
+  "modes": {
+    "full": {
+      "time_s": 0.8289100470001358,
+      "peak_mem_bytes": 234483,
+      "best_epoch": 18,
+      "epochs_run": 48,
+      "metrics": {
+        "mae": {
+          "value": [
+            1.858706533908844,
+            1.674824085086584
+          ],
+          "lo": [
+            1.5607563387602568,
+            1.4640188060700894
+          ],
+          "hi": [
+            2.234589288756251,
+            1.9130157984793184
+          ]
+        },
+        "rmse": {
+          "value": [
+            2.6668254545305583,
+            2.1149663364325857
+          ],
+          "lo": [
+            2.094269296505901,
+            1.831277000817588
+          ],
+          "hi": [
+            3.288208528856917,
+            2.4218965445836833
+          ]
+        },
+        "r2": {
+          "value": [
+            0.9025409877115936,
+            0.9217605253103012
+          ],
+          "lo": [
+            0.8419477624256934,
+            0.891493954944134
+          ],
+          "hi": [
+            0.9412390754466128,
+            0.9438517007828682
+          ]
+        }
+      }
+    },
+    "stream": {
+      "time_s": 1.7387498159998813,
+      "peak_mem_bytes": 270882,
+      "best_epoch": 56,
+      "epochs_run": 86,
+      "metrics": {
+        "mae": {
+          "value": [
+            2.3343727961182594,
+            1.6570570729672909
+          ],
+          "lo": [
+            2.092973998747766,
+            1.4863136064261198
+          ],
+          "hi": [
+            2.57230606386438,
+            1.8313077609986066
+          ]
+        },
+        "rmse": {
+          "value": [
+            2.697640348742118,
+            1.9380487631890102
+          ],
+          "lo": [
+            2.4776774406470827,
+            1.769716890416871
+          ],
+          "hi": [
+            2.8994072552329397,
+            2.098233344807209
+          ]
+        },
+        "r2": {
+          "value": [
+            0.8997782650045126,
+            0.9345414990219145
+          ],
+          "lo": [
+            0.8812736036228461,
+            0.9205411746466057
+          ],
+          "hi": [
+            0.9144764349562965,
+            0.9464581574178946
+          ]
+        }
+      }
+    }
+  },
+  "device_parity": {
+    "checkpoint": "dl_model.pt",
+    "device_a": "cpu",
+    "device_b": "cpu",
+    "max_abs_diff": 0.0,
+    "atol": 1e-05,
+    "status": "skipped",
+    "note": "CUDA недоступна, паритет устройств не измерен"
+  },
+  "lab2_metrics": [
+    {
+      "mode": "full",
+      "target": "heating_load",
+      "metric": "mae",
+      "value": 2.612197289448349,
+      "lo": 2.2319043430508185,
+      "hi": 3.0333921660763754,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "cooling_load",
+      "metric": "mae",
+      "value": 2.9186857961996946,
+      "lo": 2.4614295884838158,
+      "hi": 3.3766538846547856,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "heating_load",
+      "metric": "rmse",
+      "value": 3.4729573014196893,
+      "lo": 2.938821364789529,
+      "hi": 4.067623809915562,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "cooling_load",
+      "metric": "rmse",
+      "value": 3.9521093344799327,
+      "lo": 3.4656247863829037,
+      "hi": 4.412555411365783,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "heating_load",
+      "metric": "r2",
+      "value": 0.8332639394159749,
+      "lo": 0.7589973366449676,
+      "hi": 0.8843959904233285,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "cooling_load",
+      "metric": "r2",
+      "value": 0.7277716861878107,
+      "lo": 0.6338927961149342,
+      "hi": 0.7974863403844754,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "chunks",
+      "target": "heating_load",
+      "metric": "mae",
+      "value": 2.61219728944832,
+      "lo": 2.2319043430507843,
+      "hi": 3.033392166076338,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "cooling_load",
+      "metric": "mae",
+      "value": 2.9186857961996835,
+      "lo": 2.4614295884838016,
+      "hi": 3.3766538846547665,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "heating_load",
+      "metric": "rmse",
+      "value": 3.472957301419652,
+      "lo": 2.938821364789491,
+      "hi": 4.067623809915523,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "cooling_load",
+      "metric": "rmse",
+      "value": 3.952109334479912,
+      "lo": 3.465624786382886,
+      "hi": 4.41255541136576,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "heating_load",
+      "metric": "r2",
+      "value": 0.8332639394159786,
+      "lo": 0.758997336644972,
+      "hi": 0.8843959904233314,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "cooling_load",
+      "metric": "r2",
+      "value": 0.7277716861878134,
+      "lo": 0.633892796114938,
+      "hi": 0.7974863403844776,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+ЛР3, негативные контроли
+
+[OK] отказ: нет файла данных
+     ValidationError: 1 validation error for DLConfig
+data_path
+  Value error, data_path не существует: /home/ufguff/Documents/1University/energy-intellectiual-systems/reports/lab3/missing.xlsx [type=value_error, input_value=PosixPath('/home/ufguff/D...orts/lab3/missing.xlsx'), input_type=PosixPath]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
+[OK] отказ: chunk_size = 0
+     ValidationError: 1 validation error for DLConfig
+chunk_size
+  Value error, значение должно быть > 0, получено 0 [type=value_error, input_value=0, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
+[OK] отказ: dropout = 1
+     ValidationError: 1 validation error for DLConfig
+dropout
+  Value error, dropout должен лежать в [0, 1), получено 1.0 [type=value_error, input_value=1.0, input_type=float]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
+
+[OK] повтор с зерном 42: max |Δ| = 0, ΔRMSE = 0 (допуск 0.005)
+[OK] без фиксации зерна: max |Δ| = 1.95, ΔRMSE = 0.152
+
+[OK] пики потокового режима: 10000: 172.8 КБ, 50000: 196.6 КБ, 200000: 232.5 КБ
+[OK] пики полного режима: 10000: 0.8 МБ, 50000: 3.9 МБ, 200000: 15.5 МБ
+
+[OK] загрузка чекпоинта: max |Δ| = 0
+[OK] паритет устройств: skipped, CUDA недоступна, паритет устройств не измерен
+
+ИТОГ: {'invalid_config': True, 'reproducibility': True, 'memory_flat': True, 'checkpoint': True, 'device_parity': True}

@@ -26,3 +26,13 @@ tasks:
     desc: "ЛР2: негативные контроли"
     cmds:
       - PYTHONPATH=src .venv/bin/python -m energy.negative
+
+  lab3:
+    desc: "ЛР3: DL-пайплайн, полный датасет vs поток чанков"
+    cmds:
+      - PYTHONPATH=src .venv/bin/python -m energy.dl_run --config configs/lab3_dl.json
+
+  lab3-negative:
+    desc: "ЛР3: негативные контроли"
+    cmds:
+      - PYTHONPATH=src .venv/bin/python -m energy.dl_negative
