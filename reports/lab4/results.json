@@ -1,0 +1,240 @@
+{
+  "config": {
+    "data_path": "data/ENB2012_data.xlsx",
+    "model_path": "reports/lab2/ml_model.joblib",
+    "seed": 42,
+    "chunk_size": 128,
+    "features": [
+      "compactness",
+      "surface_area",
+      "wall_area",
+      "roof_area",
+      "height",
+      "orientation",
+      "glazing_area",
+      "glazing_dist"
+    ],
+    "method": "mahalanobis",
+    "shrinkage": 1e-06,
+    "false_reject_target": 0.01,
+    "min_recall": 0.9,
+    "max_false_reject": 0.05,
+    "val_size": 0.15,
+    "test_size": 0.15
+  },
+  "model_sha256": "a5906c9f3b12d993c949892cb76a1dec9b6f2f47d511dcd206ed2563aab527f7",
+  "params_sha256": "96b1c760131d16e34f107f7248e4b67bea52edea639e2f2fb78e1a778b5702d2",
+  "split": {
+    "n": 12,
+    "n_train": 8,
+    "n_val": 2,
+    "n_test": 2
+  },
+  "sizes": {
+    "train": 512,
+    "val": 128,
+    "test": 128
+  },
+  "stats_max_diff": {
+    "raw_max_abs_diff": 5.329070518200751e-15,
+    "derived_max_abs_diff": 4.778662696480751e-05,
+    "raw": {
+      "mean": 2.7755575615628914e-17,
+      "std": 1.1102230246251565e-16,
+      "x_min": 0.0,
+      "x_max": 0.0,
+      "target_mean": 0.0,
+      "target_std": 5.329070518200751e-15,
+      "resid_scale": 0.0
+    },
+    "derived": {
+      "inv_corr": 4.778662696480751e-05,
+      "inv_target_corr": 5.488942633746774e-13,
+      "q_x": 0.0,
+      "q_y": 0.0,
+      "q_r": 0.0
+    }
+  },
+  "calibration": "порог компоненты = максимум на данных, исключённых по формам здания, и квантиль 0.99 на val",
+  "thresholds": {
+    "false_reject_target": 0.01,
+    "full": {
+      "q_x": 8.033786474526243,
+      "q_y": 2.2293001679842286,
+      "q_r": 4.829110521216116
+    },
+    "chunks": {
+      "q_x": 8.033786474526243,
+      "q_y": 2.2293001679842286,
+      "q_r": 4.829110521216116
+    }
+  },
+  "scenarios": {
+    "mean_shift": "X + 3.0·std",
+    "foreign_categories": "orientation = glazing_dist = 42.0 (вне обучающего диапазона)",
+    "outliers": "X × 5.0",
+    "label_flip": "y → −y"
+  },
+  "run_ids": {
+    "full": "1f1da1deb41d4315bccdbf09aeee7ffd",
+    "chunks": "5e3cf282856c4ef79b1995e2754d0772"
+  },
+  "modes": {
+    "full": {
+      "time_s": 0.00043132700011483394,
+      "peak_mem_bytes": 19456,
+      "false_reject_count": 0,
+      "thresholds": {
+        "q_x": 8.033786474526243,
+        "q_y": 2.2293001679842286,
+        "q_r": 4.829110521216116
+      },
+      "metrics": [
+        {
+          "mode": "full",
+          "scenario": "own",
+          "n": 128,
+          "precision": NaN,
+          "recall": NaN,
+          "false_reject_rate": 0.0,
+          "roc_auc": NaN,
+          "threshold": 1.0,
+          "run_id": "1f1da1deb41d4315bccdbf09aeee7ffd"
+        },
+        {
+          "mode": "full",
+          "scenario": "mean_shift",
+          "n": 128,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "1f1da1deb41d4315bccdbf09aeee7ffd"
+        },
+        {
+          "mode": "full",
+          "scenario": "foreign_categories",
+          "n": 128,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "1f1da1deb41d4315bccdbf09aeee7ffd"
+        },
+        {
+          "mode": "full",
+          "scenario": "outliers",
+          "n": 128,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "1f1da1deb41d4315bccdbf09aeee7ffd"
+        },
+        {
+          "mode": "full",
+          "scenario": "label_flip",
+          "n": 128,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "1f1da1deb41d4315bccdbf09aeee7ffd"
+        },
+        {
+          "mode": "full",
+          "scenario": "all_foreign",
+          "n": 512,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "1f1da1deb41d4315bccdbf09aeee7ffd"
+        }
+      ]
+    },
+    "chunks": {
+      "time_s": 0.00025548800113028847,
+      "peak_mem_bytes": 9896,
+      "false_reject_count": 0,
+      "thresholds": {
+        "q_x": 8.033786474526243,
+        "q_y": 2.2293001679842286,
+        "q_r": 4.829110521216116
+      },
+      "metrics": [
+        {
+          "mode": "chunks",
+          "scenario": "own",
+          "n": 128,
+          "precision": NaN,
+          "recall": NaN,
+          "false_reject_rate": 0.0,
+          "roc_auc": NaN,
+          "threshold": 1.0,
+          "run_id": "5e3cf282856c4ef79b1995e2754d0772"
+        },
+        {
+          "mode": "chunks",
+          "scenario": "mean_shift",
+          "n": 128,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "5e3cf282856c4ef79b1995e2754d0772"
+        },
+        {
+          "mode": "chunks",
+          "scenario": "foreign_categories",
+          "n": 128,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "5e3cf282856c4ef79b1995e2754d0772"
+        },
+        {
+          "mode": "chunks",
+          "scenario": "outliers",
+          "n": 128,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "5e3cf282856c4ef79b1995e2754d0772"
+        },
+        {
+          "mode": "chunks",
+          "scenario": "label_flip",
+          "n": 128,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "5e3cf282856c4ef79b1995e2754d0772"
+        },
+        {
+          "mode": "chunks",
+          "scenario": "all_foreign",
+          "n": 512,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_reject_rate": 0.0,
+          "roc_auc": 1.0,
+          "threshold": 1.0,
+          "run_id": "5e3cf282856c4ef79b1995e2754d0772"
+        }
+      ]
+    }
+  }
+}
