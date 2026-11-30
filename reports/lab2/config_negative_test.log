@@ -1,7 +1,7 @@
 [OK] отказ: нет файла данных
      ValidationError: 1 validation error for PipelineConfig
 data_path
-  Value error, data_path не существует: /home/ufguff/Documents/1 University/energy-intellectiual-systems/data/missing.xlsx [type=value_error, input_value=PosixPath('/home/ufguff/D...tems/data/missing.xlsx'), input_type=PosixPath]
+  Value error, data_path не существует: /home/ufguff/Documents/1University/energy-intellectiual-systems/data/missing.xlsx [type=value_error, input_value=PosixPath('/home/ufguff/D...tems/data/missing.xlsx'), input_type=PosixPath]
     For further information visit https://errors.pydantic.dev/2.14/v/value_error
 
 [OK] отказ: chunk_size = 0

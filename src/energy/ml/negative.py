@@ -9,18 +9,17 @@
 from __future__ import annotations
 
 import tracemalloc
-from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import Ridge
 from sklearn.multioutput import MultiOutputRegressor
 from sklearn.preprocessing import StandardScaler
 
-from energy.config import PipelineConfig
 from energy.data import load_data, split_by_shape
-from energy.model import IncrementalRidge, build_pipeline
+from energy.ml.config import PipelineConfig
+from energy.ml.model import IncrementalRidge, build_pipeline
+from energy.utils import ROOT
 
-ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "reports" / "lab2"
 DATA_XLSX = ROOT / "data" / "ENB2012_data.xlsx"
 
@@ -93,7 +92,7 @@ def check_chunk_matches_full(
     cfg: PipelineConfig, data: dict, alpha: float
 ) -> tuple[bool, float]:
     """Чанковый и полный режимы дают один результат (расхождение отсутствует)."""
-    from energy.run import fit_chunks, fit_full
+    from energy.ml.run import fit_chunks, fit_full
 
     pipe, _, _ = fit_full(cfg, data, alpha)
     scaler, model, _, _ = fit_chunks(cfg, data, alpha)

@@ -19,8 +19,8 @@ import pandas as pd
 import torch
 
 from energy.data import TARGETS, load_data, split_by_shape
-from energy.dl_config import DLConfig
-from energy.dl_data import (
+from energy.dl.config import DLConfig
+from energy.dl.data import (
     FEATURE_DIM,
     FeatureScaler,
     full_loader,
@@ -30,7 +30,7 @@ from energy.dl_data import (
     to_arrays,
     write_shards,
 )
-from energy.dl_model import (
+from energy.dl.model import (
     TwoHeadMLP,
     count_parameters,
     device_label,
@@ -39,9 +39,9 @@ from energy.dl_model import (
     seed_everything,
     train_model,
 )
-from energy.run import _to_plain, eval_metrics, sha256
+from energy.metrics import eval_metrics
+from energy.utils import ROOT, _to_plain, sha256
 
-ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "reports" / "lab3"
 DATA_XLSX = ROOT / "data" / "ENB2012_data.xlsx"
 LAB2_METRICS = ROOT / "reports" / "lab2" / "ml_metrics.csv"
@@ -321,7 +321,10 @@ def main(argv=None) -> int:
     for mode in ("full", "stream"):
         results[mode] = fit_mode(mode, cfg, arrays, shards, device)
         results[mode]["metrics"] = eval_metrics(
-            results[mode]["test_true"], results[mode]["test_pred"], cfg
+            results[mode]["test_true"],
+            results[mode]["test_pred"],
+            cfg.n_bootstrap,
+            cfg.seed,
         )
 
     mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow.db'}")

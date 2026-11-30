@@ -15,10 +15,10 @@ import pandas as pd
 import torch
 
 from energy.data import load_data, split_by_shape
-from energy.dl_config import DLConfig
-from energy.dl_data import full_loader, scaler_from_full, to_arrays
-from energy.dl_model import TwoHeadMLP, predict, seed_everything, train_model
-from energy.dl_run import (
+from energy.dl.config import DLConfig
+from energy.dl.data import full_loader, scaler_from_full, to_arrays
+from energy.dl.model import TwoHeadMLP, predict, seed_everything, train_model
+from energy.dl.run import (
     DATA_XLSX,
     REPORTS,
     device_parity,
