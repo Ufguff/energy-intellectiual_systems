@@ -1,0 +1,268 @@
+{
+  "config": {
+    "data_path": "data\\ENB2012_data.xlsx",
+    "seed": 42,
+    "chunk_size": 128,
+    "batch_size": 32,
+    "epochs": 300,
+    "lr": 0.01,
+    "hidden": [
+      64,
+      32
+    ],
+    "dropout": 0.1,
+    "weight_decay": 0.0,
+    "patience": 30,
+    "min_delta": 0.0001,
+    "data_mode": "full",
+    "device": "auto",
+    "deterministic": true,
+    "n_bootstrap": 2000,
+    "val_size": 0.15,
+    "test_size": 0.15,
+    "parity_atol": 1e-05
+  },
+  "device": "cuda:0 NVIDIA GeForce RTX 3060 Ti",
+  "cuda_available": true,
+  "torch_version": "2.15.0+cu132",
+  "param_count": 2722,
+  "checkpoint_sha256": "bc42bc692f5c236845b457a3995321e5ae674c3cfcb9020c1e11db226f3a6931",
+  "checkpoint_reload_max_diff": 3.814697265625e-06,
+  "scaler_max_diff": 2.3283064087831207e-09,
+  "split": {
+    "n": 12,
+    "n_train": 8,
+    "n_val": 2,
+    "n_test": 2
+  },
+  "sizes": {
+    "train": 512,
+    "val": 128,
+    "test": 128
+  },
+  "run_ids": {
+    "full": "fbe238cfd25c48819760303a686784b9",
+    "stream": "ba10e627907449a6bee8c41bd737f040"
+  },
+  "modes": {
+    "full": {
+      "time_s": 2.758102599999802,
+      "peak_mem_bytes": 256329,
+      "best_epoch": 22,
+      "epochs_run": 52,
+      "metrics": {
+        "mae": {
+          "value": [
+            2.4013570807874203,
+            2.5336247198283672
+          ],
+          "lo": [
+            2.0287827108055354,
+            2.1801821196451785
+          ],
+          "hi": [
+            2.828321695420891,
+            2.8849784186109897
+          ]
+        },
+        "rmse": {
+          "value": [
+            3.3045438853731754,
+            3.2702547581754704
+          ],
+          "lo": [
+            2.7190271930260805,
+            2.906018645634349
+          ],
+          "hi": [
+            3.9296554141691686,
+            3.6380368309883018
+          ]
+        },
+        "r2": {
+          "value": [
+            0.849030749954219,
+            0.8128875494238123
+          ],
+          "lo": [
+            0.7747242140116534,
+            0.7537120788491882
+          ],
+          "hi": [
+            0.9002298918988562,
+            0.8577240742220432
+          ]
+        }
+      }
+    },
+    "stream": {
+      "time_s": 5.217299400000229,
+      "peak_mem_bytes": 276744,
+      "best_epoch": 76,
+      "epochs_run": 106,
+      "metrics": {
+        "mae": {
+          "value": [
+            1.4068999793380499,
+            1.624594934284687
+          ],
+          "lo": [
+            1.1469655193388462,
+            1.432421445660293
+          ],
+          "hi": [
+            1.7296133182011544,
+            1.8243926856666803
+          ]
+        },
+        "rmse": {
+          "value": [
+            2.175684867624717,
+            1.9708393085964881
+          ],
+          "lo": [
+            1.6463416921386342,
+            1.7362662611250712
+          ],
+          "hi": [
+            2.73482658153429,
+            2.2107943853734597
+          ]
+        },
+        "r2": {
+          "value": [
+            0.9347579987718206,
+            0.9318785740962419
+          ],
+          "lo": [
+            0.8903850467964995,
+            0.9084198999336965
+          ],
+          "hi": [
+            0.9630161108744733,
+            0.9501453678786308
+          ]
+        }
+      }
+    }
+  },
+  "device_parity": {
+    "checkpoint": "dl_model.pt",
+    "device_a": "cpu",
+    "device_b": "cuda:0 NVIDIA GeForce RTX 3060 Ti",
+    "max_abs_diff": 3.814697265625e-06,
+    "atol": 1e-05,
+    "status": "pass",
+    "note": ""
+  },
+  "lab2_metrics": [
+    {
+      "mode": "full",
+      "target": "heating_load",
+      "metric": "mae",
+      "value": 2.612197289448349,
+      "lo": 2.2319043430508185,
+      "hi": 3.0333921660763754,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "cooling_load",
+      "metric": "mae",
+      "value": 2.9186857961996946,
+      "lo": 2.4614295884838158,
+      "hi": 3.3766538846547856,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "heating_load",
+      "metric": "rmse",
+      "value": 3.4729573014196893,
+      "lo": 2.938821364789529,
+      "hi": 4.067623809915562,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "cooling_load",
+      "metric": "rmse",
+      "value": 3.9521093344799327,
+      "lo": 3.4656247863829037,
+      "hi": 4.412555411365783,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "heating_load",
+      "metric": "r2",
+      "value": 0.8332639394159749,
+      "lo": 0.7589973366449676,
+      "hi": 0.8843959904233285,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "full",
+      "target": "cooling_load",
+      "metric": "r2",
+      "value": 0.7277716861878107,
+      "lo": 0.6338927961149342,
+      "hi": 0.7974863403844754,
+      "run_id": "5a49a193ccc34b2697510412bf109f9b"
+    },
+    {
+      "mode": "chunks",
+      "target": "heating_load",
+      "metric": "mae",
+      "value": 2.61219728944832,
+      "lo": 2.2319043430507843,
+      "hi": 3.033392166076338,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "cooling_load",
+      "metric": "mae",
+      "value": 2.9186857961996835,
+      "lo": 2.4614295884838016,
+      "hi": 3.3766538846547665,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "heating_load",
+      "metric": "rmse",
+      "value": 3.472957301419652,
+      "lo": 2.938821364789491,
+      "hi": 4.067623809915523,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "cooling_load",
+      "metric": "rmse",
+      "value": 3.952109334479912,
+      "lo": 3.465624786382886,
+      "hi": 4.41255541136576,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "heating_load",
+      "metric": "r2",
+      "value": 0.8332639394159786,
+      "lo": 0.758997336644972,
+      "hi": 0.8843959904233314,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    },
+    {
+      "mode": "chunks",
+      "target": "cooling_load",
+      "metric": "r2",
+      "value": 0.7277716861878134,
+      "lo": 0.633892796114938,
+      "hi": 0.7974863403844776,
+      "run_id": "aef92f58f8c1478f8e7b49ef41a82a61"
+    }
+  ]
+}
