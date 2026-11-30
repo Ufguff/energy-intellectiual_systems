@@ -18,13 +18,13 @@
 
 ## 1. Схема настроек
 
-Настройки описаны моделью `DLConfig` (`src/energy/dl_config.py`) и хранятся в `configs/lab3_dl.json`. Поля: `data_path`, `seed` (42), `chunk_size` (128 строк в шарде), `batch_size` (32), `epochs` (300), `lr` (0.01), `hidden` ([64, 32]), `dropout` (0.1), `weight_decay` (0), `patience` (30), `min_delta` (1e-4), `data_mode`, `device` (`auto`), `deterministic` (true), `n_bootstrap` (2000), `val_size`/`test_size` (0.15), `parity_atol` (1e-5).
+Настройки описаны моделью `DLConfig` (`src/energy/dl/config.py`) и хранятся в `configs/lab3_dl.json`. Поля: `data_path`, `seed` (42), `chunk_size` (128 строк в шарде), `batch_size` (32), `epochs` (300), `lr` (0.01), `hidden` ([64, 32]), `dropout` (0.1), `weight_decay` (0), `patience` (30), `min_delta` (1e-4), `data_mode`, `device` (`auto`), `deterministic` (true), `n_bootstrap` (2000), `val_size`/`test_size` (0.15), `parity_atol` (1e-5).
 
 Схема отклоняет конфигурацию до запуска обучения: несуществующий `data_path`, `chunk_size = 0`, `dropout = 1`, неположительные `epochs`, `batch_size`, `patience`, `n_bootstrap`, `lr`, а также `val_size + test_size ≥ 1`. Три отказа зафиксированы в журнале негативных контролей.
 
 ## 2. Архитектура
 
-`TwoHeadMLP` (`src/energy/dl_model.py`) — общий ствол и две головки:
+`TwoHeadMLP` (`src/energy/dl/model.py`) — общий ствол и две головки:
 
 `8 → Linear(64) → ReLU → Dropout(0.1) → Linear(32) → ReLU → Dropout(0.1) → {Linear(32→1), Linear(32→1)}`.
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import time
@@ -19,34 +18,14 @@ import pandas as pd
 from sklearn.dummy import DummyRegressor
 from sklearn.preprocessing import StandardScaler
 
-from energy.config import PipelineConfig
 from energy.data import TARGETS, load_data, split_by_shape
-from energy.metrics import METRICS, bootstrap
-from energy.model import IncrementalRidge, build_pipeline
+from energy.metrics import METRICS, eval_metrics
+from energy.ml.config import PipelineConfig
+from energy.ml.model import IncrementalRidge, build_pipeline
+from energy.utils import ROOT, _to_plain, sha256
 
-ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "reports" / "lab2"
 DATA_XLSX = ROOT / "data" / "ENB2012_data.xlsx"
-
-
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def _to_plain(obj):
-    if isinstance(obj, dict):
-        return {k: _to_plain(v) for k, v in obj.items()}
-    if isinstance(obj, (list, tuple)):
-        return [_to_plain(v) for v in obj]
-    if isinstance(obj, np.ndarray):
-        return obj.tolist()
-    if isinstance(obj, (np.floating, np.integer)):
-        return obj.item()
-    return obj
 
 
 def tune_alpha(cfg: PipelineConfig, data: dict) -> float:
@@ -89,16 +68,6 @@ def fit_chunks(cfg: PipelineConfig, data: dict, alpha: float):
     _, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
     return scaler, model, elapsed, peak
-
-
-def eval_metrics(y_true, y_pred, cfg: PipelineConfig) -> dict:
-    y_true = np.asarray(y_true, dtype=float)
-    y_pred = np.asarray(y_pred, dtype=float)
-    out = {}
-    for name, fn in METRICS.items():
-        med, lo, hi = bootstrap(y_true, y_pred, fn, cfg.n_bootstrap, cfg.seed)
-        out[name] = {"value": med, "lo": lo, "hi": hi}
-    return out
 
 
 def naive_baseline(data: dict) -> dict:
@@ -163,14 +132,20 @@ def main(argv=None) -> int:
     # Полный датасет.
     pipe, t_full, mem_full = fit_full(cfg, data, best_alpha)
     metrics_full = eval_metrics(
-        data["y_test"].to_numpy(), pipe.predict(data["X_test"]), cfg
+        data["y_test"].to_numpy(),
+        pipe.predict(data["X_test"]),
+        cfg.n_bootstrap,
+        cfg.seed,
     )
 
     # Чанки.
     scaler, inc_model, t_chunk, mem_chunk = fit_chunks(cfg, data, best_alpha)
     X_test_s = scaler.transform(data["X_test"].to_numpy())
     metrics_chunk = eval_metrics(
-        data["y_test"].to_numpy(), inc_model.predict(X_test_s), cfg
+        data["y_test"].to_numpy(),
+        inc_model.predict(X_test_s),
+        cfg.n_bootstrap,
+        cfg.seed,
     )
 
     naive = naive_baseline(data)
