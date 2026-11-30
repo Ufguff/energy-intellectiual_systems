@@ -46,3 +46,14 @@ tasks:
     desc: "ЛР4: негативные контроли"
     cmds:
       - PYTHONPATH=src .venv/bin/python -m energy.validator.negative
+
+  lab5:
+    desc: "ЛР5: генератор синтетики, режимы и дрейф"
+    cmds:
+      - PYTHONPATH=src .venv/bin/python -m energy.generator.run --config configs/lab5_generator.json
+
+  lab5-tests:
+    desc: "ЛР5: pytest с покрытием генератора"
+    cmds:
+      - mkdir -p reports/lab5
+      - PYTHONPATH=src .venv/bin/python -m pytest tests/test_generator.py -q --cov=energy.generator.generate --cov=energy.generator.config --cov=energy.generator.metrics --cov-report=term-missing --cov-fail-under=80 > reports/lab5/generator_tests.log 2>&1

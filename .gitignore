@@ -19,3 +19,7 @@ wheels/
 mlruns/
 mlflow.db
 mlartifacts/
+
+# pytest-cov
+.coverage
+htmlcov/
