@@ -1,0 +1,13 @@
+....................                                                     [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.12-final-0 _______________
+
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+src/energy/generator/config.py        55      2    96%   66, 74
+src/energy/generator/generate.py      65      1    98%   102
+src/energy/generator/metrics.py       22      1    95%   17
+----------------------------------------------------------------
+TOTAL                                142      4    97%
+Required test coverage of 80% reached. Total coverage: 97.18%
+20 passed in 2.35s

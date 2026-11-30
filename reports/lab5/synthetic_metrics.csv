@@ -1,0 +1,17 @@
+mode,column,psi,ks,threshold,pass
+similar,compactness,0.0051703851806351,0.06466666666666676,PSI <= 0.1 или KS <= 0.1,True
+similar,surface_area,0.005089149636475188,0.0661666666666666,PSI <= 0.1 или KS <= 0.1,True
+similar,wall_area,0.002443894002892986,0.13016666666666665,PSI <= 0.1 или KS <= 0.1,True
+similar,roof_area,0.0011800965350440896,0.237,PSI <= 0.1 или KS <= 0.1,True
+similar,height,0.0011564457545495616,0.27849999999999997,PSI <= 0.1 или KS <= 0.1,True
+similar,orientation,0.002978768259320815,0.021499999999999964,PSI <= 0.1 или KS <= 0.1,True
+similar,glazing_area,5.1202262104745137e-05,0.16300000000000003,PSI <= 0.1 или KS <= 0.1,True
+similar,glazing_dist,0.0018825311045904752,0.014000000000000012,PSI <= 0.1 или KS <= 0.1,True
+random,compactness,0.4915688746899578,0.20416666666666672,PSI >= 0.2,True
+random,surface_area,0.4497321854189147,0.1886666666666667,PSI >= 0.2,True
+random,wall_area,0.5500418138352746,0.23633333333333328,PSI >= 0.2,True
+random,roof_area,0.2623311897364141,0.1905,PSI >= 0.2,True
+random,height,0.00022501687727848995,0.1905,PSI >= 0.2,False
+random,orientation,0.0011291939683363377,0.013500000000000012,PSI >= 0.2,False
+random,glazing_area,0.34445612354371324,0.2555,PSI >= 0.2,True
+random,glazing_dist,0.1013480280432719,0.0945,PSI >= 0.2,False
