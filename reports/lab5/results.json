@@ -1,0 +1,223 @@
+{
+  "config": {
+    "data_path": "data/ENB2012_data.xlsx",
+    "mode": "similar",
+    "n_samples": 2000,
+    "seed": 42,
+    "noise": 0.05,
+    "columns": [
+      "compactness",
+      "surface_area",
+      "wall_area",
+      "roof_area",
+      "height",
+      "orientation",
+      "glazing_area",
+      "glazing_dist",
+      "heating_load",
+      "cooling_load"
+    ],
+    "drift": {
+      "mean_shift": 0.0,
+      "spread_scale": 1.0,
+      "category_shift": 0.0,
+      "label_flip": 0.0
+    }
+  },
+  "sample_hashes": {
+    "similar": "de980d621475568f45a68345889006836727b97565b8dee480dfdf09255e9e5e",
+    "random": "02c76e167161a05609936c4e1afb734a15dd4c0d3a8c8d2c0d9d98c1aec877f9"
+  },
+  "sizes": {
+    "real": 768,
+    "synthetic": 2000
+  },
+  "metrics": {
+    "similar": [
+      {
+        "mode": "similar",
+        "column": "compactness",
+        "psi": 0.0051703851806351,
+        "ks": 0.06466666666666676,
+        "threshold": "PSI <= 0.1 или KS <= 0.1",
+        "pass": true
+      },
+      {
+        "mode": "similar",
+        "column": "surface_area",
+        "psi": 0.005089149636475188,
+        "ks": 0.0661666666666666,
+        "threshold": "PSI <= 0.1 или KS <= 0.1",
+        "pass": true
+      },
+      {
+        "mode": "similar",
+        "column": "wall_area",
+        "psi": 0.002443894002892986,
+        "ks": 0.13016666666666665,
+        "threshold": "PSI <= 0.1 или KS <= 0.1",
+        "pass": true
+      },
+      {
+        "mode": "similar",
+        "column": "roof_area",
+        "psi": 0.0011800965350440896,
+        "ks": 0.237,
+        "threshold": "PSI <= 0.1 или KS <= 0.1",
+        "pass": true
+      },
+      {
+        "mode": "similar",
+        "column": "height",
+        "psi": 0.0011564457545495616,
+        "ks": 0.27849999999999997,
+        "threshold": "PSI <= 0.1 или KS <= 0.1",
+        "pass": true
+      },
+      {
+        "mode": "similar",
+        "column": "orientation",
+        "psi": 0.002978768259320815,
+        "ks": 0.021499999999999964,
+        "threshold": "PSI <= 0.1 или KS <= 0.1",
+        "pass": true
+      },
+      {
+        "mode": "similar",
+        "column": "glazing_area",
+        "psi": 5.1202262104745137e-05,
+        "ks": 0.16300000000000003,
+        "threshold": "PSI <= 0.1 или KS <= 0.1",
+        "pass": true
+      },
+      {
+        "mode": "similar",
+        "column": "glazing_dist",
+        "psi": 0.0018825311045904752,
+        "ks": 0.014000000000000012,
+        "threshold": "PSI <= 0.1 или KS <= 0.1",
+        "pass": true
+      }
+    ],
+    "random": [
+      {
+        "mode": "random",
+        "column": "compactness",
+        "psi": 0.4915688746899578,
+        "ks": 0.20416666666666672,
+        "threshold": "PSI >= 0.2",
+        "pass": true
+      },
+      {
+        "mode": "random",
+        "column": "surface_area",
+        "psi": 0.4497321854189147,
+        "ks": 0.1886666666666667,
+        "threshold": "PSI >= 0.2",
+        "pass": true
+      },
+      {
+        "mode": "random",
+        "column": "wall_area",
+        "psi": 0.5500418138352746,
+        "ks": 0.23633333333333328,
+        "threshold": "PSI >= 0.2",
+        "pass": true
+      },
+      {
+        "mode": "random",
+        "column": "roof_area",
+        "psi": 0.2623311897364141,
+        "ks": 0.1905,
+        "threshold": "PSI >= 0.2",
+        "pass": true
+      },
+      {
+        "mode": "random",
+        "column": "height",
+        "psi": 0.00022501687727848995,
+        "ks": 0.1905,
+        "threshold": "PSI >= 0.2",
+        "pass": false
+      },
+      {
+        "mode": "random",
+        "column": "orientation",
+        "psi": 0.0011291939683363377,
+        "ks": 0.013500000000000012,
+        "threshold": "PSI >= 0.2",
+        "pass": false
+      },
+      {
+        "mode": "random",
+        "column": "glazing_area",
+        "psi": 0.34445612354371324,
+        "ks": 0.2555,
+        "threshold": "PSI >= 0.2",
+        "pass": true
+      },
+      {
+        "mode": "random",
+        "column": "glazing_dist",
+        "psi": 0.1013480280432719,
+        "ks": 0.0945,
+        "threshold": "PSI >= 0.2",
+        "pass": false
+      }
+    ]
+  },
+  "pass_share": {
+    "similar": 1.0,
+    "random": 0.625
+  },
+  "thresholds": {
+    "similar": "PSI <= 0.1 или KS <= 0.1 не менее чем по 80% признаков",
+    "random": "PSI >= 0.2 не менее чем по 50% признаков"
+  },
+  "verdicts": {
+    "similar": true,
+    "random": true
+  },
+  "drift": [
+    {
+      "knob": "mean_shift",
+      "column": "compactness",
+      "statistic": "mean",
+      "before": 0.760030960404626,
+      "after": 0.8657395483034129,
+      "psi": 5.032413415379193,
+      "ks": 0.41666666666666663,
+      "changed": true
+    },
+    {
+      "knob": "spread_scale",
+      "column": "compactness",
+      "statistic": "std",
+      "before": 0.10425082045565606,
+      "after": 0.20850164091131212,
+      "psi": 0.9179110306380207,
+      "ks": 0.316,
+      "changed": true
+    },
+    {
+      "knob": "category_shift",
+      "column": "orientation",
+      "statistic": "mode_share",
+      "before": 0.234,
+      "after": 0.63,
+      "psi": 0.6234579068992926,
+      "ks": 0.38,
+      "changed": true
+    },
+    {
+      "knob": "label_flip",
+      "column": "heating_load",
+      "statistic": "mean",
+      "before": 22.156651667645697,
+      "after": -0.5556936378834025,
+      "psi": 7.093282951915788,
+      "ks": 0.5126979166666666,
+      "changed": true
+    }
+  ]
+}

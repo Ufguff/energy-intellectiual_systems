@@ -1,0 +1,38 @@
+ЛР4, негативные контроли
+
+[OK] отказ: нет файла данных
+     ValidationError: 1 validation error for ValidatorConfig
+data_path
+  Value error, путь не существует: /home/ufguff/Documents/1University/energy-intellectiual-systems/reports/lab4/missing.xlsx [type=value_error, input_value=PosixPath('/home/ufguff/D...orts/lab4/missing.xlsx'), input_type=PosixPath]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
+[OK] отказ: chunk_size = 0
+     ValidationError: 1 validation error for ValidatorConfig
+chunk_size
+  Value error, chunk_size должен быть > 0, получено 0 [type=value_error, input_value=0, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
+[OK] отказ: false_reject_target = 1
+     ValidationError: 1 validation error for ValidatorConfig
+false_reject_target
+  Value error, доля должна лежать в [0, 1), получено 1.0 [type=value_error, input_value=1.0, input_type=float]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error
+
+[OK] сырые статистики чанков и полного режима: max |Δ| = 5.33e-15 (допуск 1e-08)
+[OK] вердикты чанкового и полного режимов: совпадают = True, производные матрицы: max |Δ| = 4.78e-05
+[OK] ложные отказы на своих данных: 0/128 = 0.0000 (порог 0.05)
+[OK] загрузка validator_params.npz: отказов 0 из 128, совпадают с прогоном: True
+[OK] счётчик отказов прогона: прогон: 0, пересчёт: 0
+[OK] полнота отказа чужеродных: полнота 1.0000 при пороге 0.9
+
+Чужеродные входы (ожидаемый вердикт — фактический)
+
+| сценарий | ожидание | балл | вердикт |
+|---|---|---|---|
+| свои данные | принять | 0.711 | принят |
+| сдвиг средних | отклонить | 106.355 | отклонён |
+| чужие категории | отклонить | 5.432 | отклонён |
+| выбросы | отклонить | 121.430 | отклонён |
+| переворот меток | отклонить | 1.215 | отклонён |
+
+[OK] ни один чужеродный вход не принят молча
+
+ИТОГ: {'invalid_config': True, 'stats_match': True, 'decisions_match': True, 'false_reject_within_limit': True, 'foreign_rejected': True, 'params_reload': True, 'run_count_match': True, 'recall_above_min': True}

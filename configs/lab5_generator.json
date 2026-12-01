@@ -1,0 +1,13 @@
+{
+  "data_path": "data/ENB2012_data.xlsx",
+  "mode": "similar",
+  "n_samples": 2000,
+  "seed": 42,
+  "noise": 0.05,
+  "drift": {
+    "mean_shift": 0.0,
+    "spread_scale": 1.0,
+    "category_shift": 0.0,
+    "label_flip": 0.0
+  }
+}

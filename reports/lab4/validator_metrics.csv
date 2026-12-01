@@ -1,0 +1,13 @@
+mode,scenario,n,precision,recall,false_reject_rate,roc_auc,threshold,run_id
+full,own,128,,,0.0,,1.0,1f1da1deb41d4315bccdbf09aeee7ffd
+full,mean_shift,128,1.0,1.0,0.0,1.0,1.0,1f1da1deb41d4315bccdbf09aeee7ffd
+full,foreign_categories,128,1.0,1.0,0.0,1.0,1.0,1f1da1deb41d4315bccdbf09aeee7ffd
+full,outliers,128,1.0,1.0,0.0,1.0,1.0,1f1da1deb41d4315bccdbf09aeee7ffd
+full,label_flip,128,1.0,1.0,0.0,1.0,1.0,1f1da1deb41d4315bccdbf09aeee7ffd
+full,all_foreign,512,1.0,1.0,0.0,1.0,1.0,1f1da1deb41d4315bccdbf09aeee7ffd
+chunks,own,128,,,0.0,,1.0,5e3cf282856c4ef79b1995e2754d0772
+chunks,mean_shift,128,1.0,1.0,0.0,1.0,1.0,5e3cf282856c4ef79b1995e2754d0772
+chunks,foreign_categories,128,1.0,1.0,0.0,1.0,1.0,5e3cf282856c4ef79b1995e2754d0772
+chunks,outliers,128,1.0,1.0,0.0,1.0,1.0,5e3cf282856c4ef79b1995e2754d0772
+chunks,label_flip,128,1.0,1.0,0.0,1.0,1.0,5e3cf282856c4ef79b1995e2754d0772
+chunks,all_foreign,512,1.0,1.0,0.0,1.0,1.0,5e3cf282856c4ef79b1995e2754d0772
