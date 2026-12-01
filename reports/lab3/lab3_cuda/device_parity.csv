@@ -1,0 +1,2 @@
+checkpoint,device_a,device_b,max_abs_diff,atol,status,note
+dl_model.pt,cpu,cuda:0 NVIDIA GeForce RTX 3060 Ti,3.814697265625e-06,1e-05,pass,
