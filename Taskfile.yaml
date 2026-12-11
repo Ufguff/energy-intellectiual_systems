@@ -57,3 +57,20 @@ tasks:
     cmds:
       - mkdir -p reports/lab5
       - PYTHONPATH=src .venv/bin/python -m pytest tests/test_generator.py -q --cov=energy.generator.generate --cov=energy.generator.config --cov=energy.generator.metrics --cov-report=term-missing --cov-fail-under=80 > reports/lab5/generator_tests.log 2>&1
+
+  lab6:
+    desc: "ЛР6: версии модели, реестр и дрилл FastAPI-сервиса"
+    cmds:
+      - PYTHONPATH=src .venv/bin/python -m energy.service.versions
+      - PYTHONPATH=src .venv/bin/python -m energy.service.drill
+
+  lab6-tests:
+    desc: "ЛР6: контрактные тесты сервиса"
+    cmds:
+      - mkdir -p reports/lab6
+      - PYTHONPATH=src .venv/bin/python -m pytest tests/test_service.py -q --cov=energy.service.app --cov=energy.service.registry --cov=energy.service.schemas --cov-report=term-missing --cov-fail-under=80 > reports/lab6/pytest.log 2>&1
+
+  lab6-monitor:
+    desc: "ЛР6: отдельный сервис мониторинга (сервис должен быть запущен)"
+    cmds:
+      - PYTHONPATH=src .venv/bin/python -m energy.service.monitor
