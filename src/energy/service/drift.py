@@ -176,13 +176,17 @@ def main() -> int:
     with (REPORTS / "drift_metrics.csv").open(
         "w", encoding="utf-8", newline=""
     ) as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(metric_rows[0]))
+        writer = csv.DictWriter(
+            handle, fieldnames=list(metric_rows[0]), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(metric_rows)
     with (REPORTS / "drift_drills.csv").open(
         "w", encoding="utf-8", newline=""
     ) as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(drill_rows[0]))
+        writer = csv.DictWriter(
+            handle, fieldnames=list(drill_rows[0]), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(drill_rows)
     (REPORTS / "drift_config.json").write_text(

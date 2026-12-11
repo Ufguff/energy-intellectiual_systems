@@ -91,7 +91,9 @@ def main() -> int:
 
     path = REPORTS / "parallel_benchmark.csv"
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(records[0]))
+        writer = csv.DictWriter(
+            handle, fieldnames=list(records[0]), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(records)
 
