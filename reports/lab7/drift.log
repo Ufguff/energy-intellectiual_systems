@@ -1,0 +1,5 @@
+clean: detected=False, window=None, delay_rows=None, false_alarms=0
+mean_shift: detected=True, window=4, delay_rows=100, false_alarms=0
+spread_scale: detected=True, window=4, delay_rows=100, false_alarms=0
+category_shift: detected=True, window=4, delay_rows=100, false_alarms=0
+csv: /home/ufguff/Documents/1University/energy-intellectiual-systems/reports/lab7/drift_metrics.csv

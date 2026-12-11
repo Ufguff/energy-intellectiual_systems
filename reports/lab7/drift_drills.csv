@@ -1,0 +1,5 @@
+scenario,drift_start,detected,first_alert_window,first_alert_row_end,delay_rows,false_alarms
+clean,,False,,,,0
+mean_shift,1000,True,4,1100,100,0
+spread_scale,1000,True,4,1100,100,0
+category_shift,1000,True,4,1100,100,0
