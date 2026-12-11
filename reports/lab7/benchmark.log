@@ -1,24 +1,24 @@
 одиночных запросов: 100
-медиана /predict: 1.875 мс
+медиана /predict: 1.832 мс
 пакетный режим, медиана по замерам:
-  workers= 1 batch=   1:    1.825 мс
-  workers= 1 batch=  64:    2.248 мс
-  workers= 1 batch= 256:    3.451 мс
-  workers= 1 batch=1024:    7.924 мс
-  workers= 2 batch=   1:    1.902 мс
-  workers= 2 batch=  64:   13.036 мс
-  workers= 2 batch= 256:   14.282 мс
-  workers= 2 batch=1024:   18.513 мс
-  workers= 4 batch=   1:    1.806 мс
-  workers= 4 batch=  64:   13.079 мс
-  workers= 4 batch= 256:   14.455 мс
-  workers= 4 batch=1024:   19.187 мс
-  workers= 8 batch=   1:    1.763 мс
-  workers= 8 batch=  64:   13.727 мс
-  workers= 8 batch= 256:   14.736 мс
-  workers= 8 batch=1024:   18.980 мс
-  workers=16 batch=   1:    1.921 мс
-  workers=16 batch=  64:   26.592 мс
-  workers=16 batch= 256:   27.633 мс
-  workers=16 batch=1024:   35.313 мс
+  workers= 1 batch=   1:    1.848 мс
+  workers= 1 batch=  64:    2.267 мс
+  workers= 1 batch= 256:    3.198 мс
+  workers= 1 batch=1024:    7.919 мс
+  workers= 2 batch=   1:    1.906 мс
+  workers= 2 batch=  64:   12.768 мс
+  workers= 2 batch= 256:   13.616 мс
+  workers= 2 batch=1024:   17.803 мс
+  workers= 4 batch=   1:    2.012 мс
+  workers= 4 batch=  64:   13.188 мс
+  workers= 4 batch= 256:   14.097 мс
+  workers= 4 batch=1024:   18.422 мс
+  workers= 8 batch=   1:    1.785 мс
+  workers= 8 batch=  64:   13.246 мс
+  workers= 8 batch= 256:   14.319 мс
+  workers= 8 batch=1024:   18.899 мс
+  workers=16 batch=   1:    1.808 мс
+  workers=16 batch=  64:   25.929 мс
+  workers=16 batch= 256:   28.096 мс
+  workers=16 batch=1024:   30.990 мс
 csv: /home/ufguff/Documents/1University/energy-intellectiual-systems/reports/lab7/parallel_benchmark.csv
