@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 import joblib
 import numpy as np
@@ -190,3 +191,51 @@ def test_hundred_predicts(service):
     client, _ = service
     codes = [client.post("/predict", json=VALID).status_code for _ in range(100)]
     assert codes == [200] * 100
+
+
+def test_batch_predict(service):
+    client, _ = service
+    response = client.post(
+        "/predict/batch", json={"rows": [VALID, VALID, VALID], "workers": 2}
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["rows"] == 3
+    assert body["workers"] == 2
+    assert body["model_version"] == "v1"
+    assert len(body["heating_load"]) == 3
+    assert len(body["cooling_load"]) == 3
+    assert body["heating_load"] == pytest.approx([10.0, 10.0, 10.0])
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"rows": [], "workers": 1},
+        {"rows": [VALID], "workers": os.cpu_count() + 1},
+        {"rows": [VALID] * 1025, "workers": 1},
+    ],
+    ids=["empty", "too-many-workers", "too-many-rows"],
+)
+def test_batch_invalid_request_returns_422(service, payload):
+    client, _ = service
+    assert client.post("/predict/batch", json=payload).status_code == 422
+
+
+def test_batch_falls_back_when_worker_fails():
+    from energy.service.batch import predict_batch
+
+    class FlakyModel:
+        def __init__(self):
+            self.calls = 0
+
+        def predict(self, frame):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("исполнитель упал")
+            return np.zeros((len(frame), 2))
+
+    frame = pd.DataFrame([VALID] * 10)
+    predictions, workers = predict_batch(FlakyModel(), frame, 2)
+    assert predictions.shape == (10, 2)
+    assert workers == 1

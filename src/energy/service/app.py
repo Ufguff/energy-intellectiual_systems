@@ -12,8 +12,15 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
 
 from energy.data import FEATURES
+from energy.service.batch import predict_batch as run_batch
 from energy.service.registry import HashMismatch, Registry, UnknownVersion
-from energy.service.schemas import PredictRequest, PredictResponse, PromoteRequest
+from energy.service.schemas import (
+    BatchRequest,
+    BatchResponse,
+    PredictRequest,
+    PredictResponse,
+    PromoteRequest,
+)
 from energy.utils import ROOT
 
 DEFAULT_REGISTRY = ROOT / "reports" / "lab6" / "registry.json"
@@ -76,7 +83,7 @@ def create_app(registry_path: Path | None = None) -> FastAPI:
             version,
             (time.perf_counter() - started) * 1000,
             response.status_code >= 400,
-            request.url.path == "/predict",
+            request.url.path in ("/predict", "/predict/batch"),
         )
         return response
 
@@ -97,6 +104,23 @@ def create_app(registry_path: Path | None = None) -> FastAPI:
             cooling_load=float(prediction[1]),
             model_version=version,
             model_sha256=digest,
+        )
+
+    @app.post("/predict/batch", response_model=BatchResponse)
+    def predict_many(payload: BatchRequest) -> BatchResponse:
+        try:
+            version, digest, model = registry.active()
+        except HashMismatch as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        frame = pd.DataFrame([row.model_dump() for row in payload.rows])[FEATURES]
+        predictions, used = run_batch(model, frame, payload.workers)
+        return BatchResponse(
+            heating_load=predictions[:, 0].tolist(),
+            cooling_load=predictions[:, 1].tolist(),
+            model_version=version,
+            model_sha256=digest,
+            rows=len(frame),
+            workers=used,
         )
 
     @app.get("/metrics")

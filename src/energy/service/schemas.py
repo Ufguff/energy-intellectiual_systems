@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import os
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+
+MAX_BATCH = 1024
 
 
 class PredictRequest(BaseModel):
@@ -34,3 +37,19 @@ class PromoteRequest(BaseModel):
 
     version: str
     reason: str = ""
+
+
+class BatchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    rows: list[PredictRequest] = Field(min_length=1, max_length=MAX_BATCH)
+    workers: int = Field(default=1, ge=1, le=os.cpu_count() or 1)
+
+
+class BatchResponse(BaseModel):
+    heating_load: list[float]
+    cooling_load: list[float]
+    model_version: str
+    model_sha256: str
+    rows: int
+    workers: int

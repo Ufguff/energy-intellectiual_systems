@@ -74,3 +74,27 @@ tasks:
     desc: "ЛР6: отдельный сервис мониторинга (сервис должен быть запущен)"
     cmds:
       - PYTHONPATH=src .venv/bin/python -m energy.service.monitor
+
+  lab7-benchmark:
+    desc: "ЛР7: бенчмарк пакетного инференса"
+    cmds:
+      - mkdir -p reports/lab7
+      - PYTHONPATH=src .venv/bin/python -m energy.service.benchmark > reports/lab7/benchmark.log 2>&1
+
+  lab7-drift:
+    desc: "ЛР7: дрейф на потоке и отчёт evidently"
+    cmds:
+      - mkdir -p reports/lab7
+      - PYTHONPATH=src .venv/bin/python -m energy.service.drift > reports/lab7/drift.log 2>&1
+
+  lab7:
+    desc: "ЛР7: бенчмарк и дрейф"
+    cmds:
+      - task lab7-benchmark
+      - task lab7-drift
+
+  lab7-tests:
+    desc: "ЛР7: тесты батча и оконных метрик"
+    cmds:
+      - mkdir -p reports/lab7
+      - PYTHONPATH=src .venv/bin/python -m pytest tests/test_service.py tests/test_drift.py -q --cov=energy.service.app --cov=energy.service.registry --cov=energy.service.schemas --cov=energy.service.batch --cov=energy.service.drift --cov-report=term-missing --cov-fail-under=70 > reports/lab7/pytest.log 2>&1
