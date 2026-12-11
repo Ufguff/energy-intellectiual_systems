@@ -1,0 +1,10 @@
+17:12:41 status=ok active=v1 requests=514 errors=6 p95_ms=1.645
+17:12:41 status=ok active=v1 requests=621 errors=6 p95_ms=18.43
+17:12:42 status=ok active=v2 requests=728 errors=6 p95_ms=19.983
+17:12:42 status=ok active=v2 requests=840 errors=6 p95_ms=20.652
+17:12:42 status=ok active=v2 requests=949 errors=6 p95_ms=21.189
+17:12:43 status=ok active=v2 requests=1064 errors=6 p95_ms=21.535
+17:12:43 status=ok active=v1 requests=1169 errors=6 p95_ms=22.058
+17:12:43 status=ok active=v1 requests=1278 errors=6 p95_ms=22.293
+17:12:43 status=ok active=v1 requests=1385 errors=6 p95_ms=22.445
+17:12:44 status=ok active=v1 requests=1493 errors=6 p95_ms=22.529
